@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitBro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d0b;color:white;font-family:Arial;padding:22px}
+h1{color:#39ff75;font-size:32px}
+.card{background:#151d18;padding:18px;border-radius:16px;margin:15px 0}
+button{background:#39ff75;color:#071009;border:0;padding:13px;border-radius:10px;font-weight:bold}
+input{padding:12px;border-radius:8px;width:100%;margin:8px 0}
+</style>
+</head>
+<body>
+<h1>FITBRO 💪</h1>
+<p>Your personal fitness companion</p>
+
+<div class="card">
+<h2>Welcome to FitBro</h2>
+<p>Build strength. Stay consistent.</p>
+</div>
+
+<div class="card">
+<h3>My Weight Tracker</h3>
+<input id="weight" type="number" placeholder="Enter weight (kg)">
+<button onclick="saveWeight()">Save Weight</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h3>Daily Motivation</h3>
+<p>Small progress is still progress!</p>
+</div>
+
+<script>
+function saveWeight(){
+let w=document.getElementById('weight').value;
+if(w>0){
+localStorage.setItem('fitbroWeight',w);
+document.getElementById('result').innerText='Saved: '+w+' kg';
+}
+}
+</script>
+</body>
+</html>

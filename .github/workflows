@@ -1,18 +1,27 @@
+
 name: Build FitBro APK
 
-on:
+'on':
   workflow_dispatch:
   push:
     branches:
       - main
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -20,10 +29,8 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Create Android project
         run: |
